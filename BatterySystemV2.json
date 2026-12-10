@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "BatterySystemV2",
-  "nextRequirementNumber": 115,
-  "nextEntityId": 280,
+  "nextRequirementNumber": 126,
+  "nextEntityId": 295,
   "folders": [
     {
       "id": 1,
@@ -15,7 +15,6 @@
         "folders": [
           102,
           137,
-          140,
           147,
           152,
           154,
@@ -25,7 +24,8 @@
           174,
           213,
           260,
-          264
+          264,
+          287
         ]
       }
     },
@@ -157,7 +157,9 @@
           29
         ],
         "comments": [],
-        "folders": []
+        "folders": [
+          140
+        ]
       }
     },
     {
@@ -165,7 +167,7 @@
       "name": "PDEinheit",
       "description": "",
       "tag": "PD",
-      "parent": 1,
+      "parent": 137,
       "contents": {
         "requirements": [
           30,
@@ -177,7 +179,9 @@
           43
         ],
         "comments": [],
-        "folders": []
+        "folders": [
+          280
+        ]
       }
     },
     {
@@ -301,7 +305,9 @@
       "description": "",
       "parent": 1,
       "contents": {
-        "requirements": [],
+        "requirements": [
+          118
+        ],
         "comments": [],
         "folders": [
           166
@@ -411,7 +417,10 @@
       "description": "",
       "parent": 177,
       "contents": {
-        "requirements": [],
+        "requirements": [
+          125,
+          124
+        ],
         "comments": [],
         "folders": []
       }
@@ -802,6 +811,39 @@
         "requirements": [
           113,
           114
+        ],
+        "comments": [],
+        "folders": []
+      }
+    },
+    {
+      "id": 280,
+      "name": "Kapazitäten",
+      "description": "",
+      "parent": 140,
+      "contents": {
+        "requirements": [
+          115,
+          116,
+          117
+        ],
+        "comments": [],
+        "folders": []
+      }
+    },
+    {
+      "id": 287,
+      "name": "Garantie",
+      "description": "",
+      "tag": "G",
+      "parent": 1,
+      "contents": {
+        "requirements": [
+          119,
+          120,
+          121,
+          122,
+          123
         ],
         "comments": [],
         "folders": []
@@ -1685,6 +1727,114 @@
       "rationale": "Die definition Interner Fehlermedlungen ist Volatil (z.B. bei unterschiedlichen Ladegeräten) oder wenn ein neuer DCDC wandeler eingesetzt wird. ",
       "variant": 101,
       "relations": []
+    },
+    {
+      "id": 115,
+      "title": "Grenzen",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": []
+    },
+    {
+      "id": 116,
+      "title": "Zwischenkreiskapazität",
+      "description": "Die Vorladeeinheit muss in der Lage sein, 1 mF vorzuladen.",
+      "rationale": "",
+      "variant": 284,
+      "relations": []
+    },
+    {
+      "id": 117,
+      "title": "Zwischenkreiskapazität",
+      "description": "0.48 mF",
+      "rationale": "",
+      "variant": 283,
+      "relations": []
+    },
+    {
+      "id": 118,
+      "title": "Mindestlaufzeit Lüfter",
+      "description": "Der Lüfter soll eine Laufzeit von mindestens 60 Sekunden haben.",
+      "rationale": "Soll schnelles ein und ausschalten des Lüfter verhindern.",
+      "variant": 101,
+      "relations": []
+    },
+    {
+      "id": 119,
+      "title": "Garantieverfolgung",
+      "description": "Das System soll alle Werte forlaufend und persistent speichern, die für die Garantiebedingungen relevant sind. ",
+      "rationale": "",
+      "variant": 101,
+      "relations": []
+    },
+    {
+      "id": 120,
+      "title": "Schließzyklen",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": [
+        {
+          "type": "contained",
+          "target": 119
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "title": "Gesamtstrom",
+      "description": "Das System soll die vollständige Strommenge, die durch das System geflossen ist, erfassen.  ",
+      "rationale": "",
+      "variant": 101,
+      "relations": [
+        {
+          "type": "contained",
+          "target": 119
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "title": "Entladestrom",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": [
+        {
+          "type": "contained",
+          "target": 121
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "title": "Ladestrom",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": [
+        {
+          "type": "contained",
+          "target": 121
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "title": "Schaltzyklen Schütze",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": []
+    },
+    {
+      "id": 124,
+      "title": "Ereignisse Betrieb",
+      "description": "",
+      "rationale": "",
+      "variant": 101,
+      "relations": []
     }
   ],
   "comments": [],
@@ -1694,6 +1844,18 @@
       "parent": 0,
       "name": "All systems",
       "description": "Requirements shared by all systems."
+    },
+    {
+      "id": 283,
+      "parent": 101,
+      "name": "PP-384-48-2",
+      "description": "400V Strautmann system"
+    },
+    {
+      "id": 284,
+      "parent": 101,
+      "name": "PP-736-99-2",
+      "description": "800V Strautmann System"
     }
   ]
 }
